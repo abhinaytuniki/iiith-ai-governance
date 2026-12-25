@@ -82,8 +82,6 @@ if page == "Overview":
     st.write("AI adoption is moving faster than governance. Financial services and GCCs are the proposed first markets.")
     st.subheader("Why IIIT Hyderabad?")
     st.write("Differentiate through technical control testing, red-teaming and AI evaluation, supported by Indian regulatory context.")
-    st.info("Validate demand, pricing, faculty availability and delivery costs over 90 days before committing.")
-
 elif page == "Market Opportunity":
     st.header("Market Opportunity")
     st.caption("PwC survey of 230 Indian enterprises, May–June 2026.")
