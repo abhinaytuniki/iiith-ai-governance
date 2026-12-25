@@ -79,7 +79,15 @@ if page == "Overview":
     b.metric("Pilot batch", "30–40 learners")
     c.metric("Proposed launch", "July 2027")
     st.subheader("Why now?")
-    st.write("AI adoption is moving faster than governance. Financial services and GCCs are the proposed first markets.")
+    st.write(""""
+    As enterprises integrate AI into critical business processes,
+    they face growing challenges around accountability, privacy,
+    model reliability, regulatory compliance and security.
+    
+    This programme is designed to equip professionals with the
+    practical capabilities required to evaluate, govern and
+    manage AI systems responsibly.
+"""")
     st.subheader("Why IIIT Hyderabad?")
     st.write("Differentiate through technical control testing, red-teaming and AI evaluation, supported by Indian regulatory context.")
 elif page == "Market Opportunity":
