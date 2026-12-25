@@ -86,8 +86,7 @@ if page == "Overview":
     
     This programme is designed to equip professionals with the
     practical capabilities required to evaluate, govern and
-    manage AI systems responsibly.
-"""")
+    manage AI systems responsibly.""")
     st.subheader("Why IIIT Hyderabad?")
     st.write("Differentiate through technical control testing, red-teaming and AI evaluation, supported by Indian regulatory context.")
 elif page == "Market Opportunity":
