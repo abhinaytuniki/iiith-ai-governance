@@ -96,16 +96,30 @@ if page == "Overview":
     - Build an actionable organisational AI governance roadmap
     """)
     st.subheader("Why IIIT Hyderabad?")
-    st.write("Differentiate through technical control testing, red-teaming and AI evaluation, supported by Indian regulatory context.")
-    st.subheader("Programme differentiation")
-    st.markdown("""
-    - Hands-on AI system evaluation
-    - Practical risk assessment and control testing
-    - Real-world enterprise case studies
-    - Indian and international regulatory perspectives
-    - Industry-focused capstone projects
-    - Integration of technical, managerial and regulatory expertise
-    """)
+    st.write("""
+IIIT Hyderabad is well positioned to explore a technically
+grounded programme in AI Governance, Risk and Responsible AI,
+given its research capabilities across artificial intelligence,
+machine learning, cybersecurity and trustworthy AI.
+The institute's existing academic and research ecosystem
+provides an opportunity to bridge the gap between regulatory
+frameworks and the practical implementation of responsible
+AI within enterprises.
+""")
+st.markdown("""
+- AI Research: Established capabilities through the Kohli
+  Center on Intelligent Systems.
+- Responsible AI: Existing academic engagement in fairness,
+  explainability, privacy and AI governance.
+- Cybersecurity:Research capabilities in system security,
+  secure computation and technology risk.
+- Industry Orientation: Opportunities to translate academic
+  research into enterprise-relevant applications.
+
+- Differentiated Positioning: Potential to combine technical
+  AI evaluation, governance frameworks and practical
+  enterprise implementation.
+""")
 elif page == "Market Opportunity":
     st.header("Market Opportunity")
     st.caption("PwC survey of 230 Indian enterprises, May–June 2026.")
