@@ -72,7 +72,7 @@ sources = {
 }
 
 if page == "Overview":
-    st.header("Should IIIT Hyderabad launch this programme?")
+    st.header("Certificate Programme in AI Governance, Risk and Responsible AI")
     st.write("A six-month programme for working professionals who need to govern AI in practice, not just write policy.")
     a,b,c=st.columns(3)
     a.metric("Proposed fee", "₹1,25,000", "Before GST")
