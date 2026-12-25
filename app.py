@@ -83,12 +83,29 @@ if page == "Overview":
     As enterprises integrate AI into critical business processes,
     they face growing challenges around accountability, privacy,
     model reliability, regulatory compliance and security.
-    
     This programme is designed to equip professionals with the
     practical capabilities required to evaluate, govern and
     manage AI systems responsibly.""")
+    st.subheader("What will participants gain?")
+    st.markdown("""
+    - Develop enterprise AI governance frameworks
+    - Identify and assess AI-related risks
+    - Evaluate AI systems for bias, privacy and reliability
+    - Implement responsible AI controls
+    - Conduct AI risk assessments and red-teaming exercises
+    - Build an actionable organisational AI governance roadmap
+    """)
     st.subheader("Why IIIT Hyderabad?")
     st.write("Differentiate through technical control testing, red-teaming and AI evaluation, supported by Indian regulatory context.")
+    st.subheader("Proposed programme differentiation")
+    st.markdown("""
+    - Hands-on AI system evaluation
+    - Practical risk assessment and control testing
+    - Real-world enterprise case studies
+    - Indian and international regulatory perspectives
+    - Industry-focused capstone projects
+    - Integration of technical, managerial and regulatory expertise
+    """)
 elif page == "Market Opportunity":
     st.header("Market Opportunity")
     st.caption("PwC survey of 230 Indian enterprises, May–June 2026.")
