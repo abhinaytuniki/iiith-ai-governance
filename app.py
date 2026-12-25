@@ -262,7 +262,7 @@ elif page == "Competitor Analysis":
         "Proposed positioning: a technically grounded "
         "AI governance programme for enterprise "
         "decision-makers."
-    ) and Indian enterprise implementation.")
+    )
 
 elif page == "Proposed Programme":
     st.header("Proposed Programme")
