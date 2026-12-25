@@ -4,12 +4,50 @@ import plotly.express as px
 import math
 
 st.set_page_config(page_title="IIIT Hyderabad Programme Intelligence", layout="wide")
+# Sidebar navigation tabs
+
+pages = [
+    "Overview",
+    "Market Opportunity",
+    "Target Audience",
+    "Competitor Analysis",
+    "Proposed Programme",
+    "Learning Modules",
+    "Revenue Simulation",
+    "Launch Roadmap",
+    "Sources & Assumptions"
+]
+
+if "page" not in st.session_state:
+    st.session_state.page = "Overview"
+
 with st.sidebar:
+
     st.title("Programme Intelligence")
-    page = st.radio("Select section", ["Overview", "Market Opportunity", "Target Audience", "Competitor Analysis", "Proposed Programme", "Learning Modules", "Revenue Simulation", "Launch Roadmap", "Sources & Assumptions"])
+
+    st.caption("IIIT Hyderabad | Programme Research")
+
+    st.divider()
+
+    for item in pages:
+
+        if st.button(
+            item,
+            key=item,
+            use_container_width=True,
+            type=(
+                "primary"
+                if st.session_state.page == item
+                else "secondary"
+            )
+        ):
+            st.session_state.page = item
+
+    st.divider()
+
     st.caption("AI Governance, Risk & Responsible AI")
-st.title("IIIT Hyderabad")
-st.subheader("AI Governance, Risk & Responsible AI")
+
+page = st.session_state.page
 
 modules = {
     "Month 1 — Enterprise AI Fundamentals": (["Machine learning", "Generative AI and LLMs", "AI agents", "Enterprise AI lifecycle", "AI failure modes"], "Create an enterprise AI inventory", "Map the lifecycle of an AI chatbot"),
@@ -70,12 +108,161 @@ elif page == "Target Audience":
     st.write("Prioritise employer-sponsored seats through L&D, risk, security and AI leaders; also accept self-paid learners.")
 
 elif page == "Competitor Analysis":
+
     st.header("Competitor Benchmarking")
-    df=pd.DataFrame([["IIM Mumbai","Strategic AI Leadership","6 months","₹2,60,000 + GST","Strategy"],["IIT Kharagpur","Technology and AI Leadership","7 months","About ₹2,00,000","Leadership"],["IIM Sirmaur / eduXLL","AI Governance","6 months / 60 hours","About ₹1,15,000","Policy and governance"],["IIM Bangalore","Corporate Governance in the Age of AI","3 days","₹90,000 + GST","Boards"],["DSCI","Certified AI Governance Professional","2 days","₹42,000–₹50,000 + GST","Certification"],["IAPP","AI Governance Professional","About 13 hours","$995–$1,195","Global certification"],["Proposed IIIT Hyderabad","AI Governance, Risk & Responsible AI","6 months","₹1,25,000 + GST","Applied governance"]],columns=["Provider","Programme","Duration","Indicative fee","Positioning"])
-    st.dataframe(df,hide_index=True,use_container_width=True)
-    st.caption("Preliminary figures; verify current fees and GST.")
-    st.subheader("Proposed differentiation")
-    st.write("IIM Sirmaur is the closest comparable offering. IIIT Hyderabad could distinguish itself through technical control testing, red-teaming and Indian enterprise implementation.")
+
+    df = pd.DataFrame([
+        [
+            "IIM Mumbai",
+            "Strategic AI Leadership",
+            "6 months",
+            "₹2,60,000 + GST",
+            "Strategy"
+        ],
+        [
+            "IIT Kharagpur",
+            "Technology and AI Leadership",
+            "7 months",
+            "About ₹2,00,000",
+            "Leadership"
+        ],
+        [
+            "IIM Sirmaur / eduXLL",
+            "AI Governance",
+            "6 months",
+            "About ₹1,15,000",
+            "Policy and Governance"
+        ],
+        [
+            "IIM Bangalore",
+            "Corporate Governance in the Age of AI",
+            "3 days",
+            "₹90,000 + GST",
+            "Boards and Directors"
+        ],
+        [
+            "DSCI",
+            "Certified AI Governance Professional",
+            "2 days",
+            "₹42,000–₹50,000 + GST",
+            "Certification"
+        ],
+        [
+            "IAPP",
+            "AI Governance Professional",
+            "About 13 hours",
+            "$995–$1,195",
+            "Global Certification"
+        ],
+        [
+            "Proposed IIIT Hyderabad",
+            "AI Governance, Risk & Responsible AI",
+            "6 months",
+            "₹1,25,000 + GST",
+            "Applied Enterprise Governance"
+        ]
+    ], columns=[
+        "Provider",
+        "Programme",
+        "Duration",
+        "Indicative Fee",
+        "Positioning"
+    ])
+
+    st.dataframe(
+        df,
+        hide_index=True,
+        use_container_width=True
+    )
+
+    st.divider()
+
+    st.subheader("Competitor Pricing Comparison")
+
+    pricing = pd.DataFrame({
+        "Provider": [
+            "IIM Mumbai",
+            "IIT Kharagpur",
+            "Proposed IIIT Hyderabad",
+            "IIM Sirmaur",
+            "IIM Bangalore",
+            "DSCI"
+        ],
+        "Fee": [
+            260000,
+            200000,
+            125000,
+            115000,
+            90000,
+            50000
+        ],
+        "Category": [
+            "Competitor",
+            "Competitor",
+            "Proposed Programme",
+            "Competitor",
+            "Competitor",
+            "Competitor"
+        ]
+    })
+
+    pricing["Display Fee"] = pricing["Fee"].apply(
+        lambda x: f"₹{x:,.0f}"
+    )
+
+    fig = px.bar(
+        pricing,
+        x="Fee",
+        y="Provider",
+        orientation="h",
+        color="Category",
+        text="Display Fee",
+        color_discrete_map={
+            "Competitor": "#A5B1C2",
+            "Proposed Programme": "#397FBA"
+        },
+        title="Executive Programme Fee Comparison"
+    )
+
+    fig.update_layout(
+        yaxis={"categoryorder": "total ascending"},
+        xaxis_title="Programme Fee (₹)",
+        yaxis_title=""
+    )
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+
+    st.caption(
+        "Indicative pricing. DSCI uses the upper "
+        "end of its fee range. IAPP is excluded "
+        "from the INR chart. Verify current fees "
+        "and GST before submission."
+    )
+
+    st.divider()
+
+    st.subheader("Proposed Differentiation")
+
+    st.write("""
+    IIM Sirmaur is the closest comparable offering.
+    IIIT Hyderabad could differentiate through:
+
+    - Technical AI control testing
+    - Hands-on red-teaming exercises
+    - AI system evaluation
+    - Indian regulatory frameworks
+    - Enterprise governance implementation
+    - Industry-focused capstone projects
+    """)
+
+    st.info(
+        "Proposed positioning: a technically grounded "
+        "AI governance programme for enterprise "
+        "decision-makers."
+    ) and Indian enterprise implementation.")
 
 elif page == "Proposed Programme":
     st.header("Proposed Programme")
