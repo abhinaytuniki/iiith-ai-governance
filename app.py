@@ -97,7 +97,7 @@ if page == "Overview":
     """)
     st.subheader("Why IIIT Hyderabad?")
     st.write("Differentiate through technical control testing, red-teaming and AI evaluation, supported by Indian regulatory context.")
-    st.subheader("Proposed programme differentiation")
+    st.subheader("Programme differentiation")
     st.markdown("""
     - Hands-on AI system evaluation
     - Practical risk assessment and control testing
